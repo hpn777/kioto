@@ -1,4 +1,4 @@
-# kioto
+# toki
 
 A minimal single-threaded async runtime for ultra-low-latency Linux systems.
 
@@ -12,7 +12,7 @@ A minimal single-threaded async runtime for ultra-low-latency Linux systems.
 
 ## Design Philosophy
 
-kioto is designed for scenarios where every nanosecond counts:
+toki is designed for scenarios where every nanosecond counts:
 
 - **No thread synchronization**: All operations are single-threaded
 - **No runtime overhead**: Direct epoll syscalls, no abstraction layers
@@ -22,7 +22,7 @@ kioto is designed for scenarios where every nanosecond counts:
 ## Usage
 
 ```rust
-use kioto::{context, net::TcpListener};
+use toki::{context, net::TcpListener};
 
 fn main() -> std::io::Result<()> {
     // Create executor
@@ -35,7 +35,7 @@ fn main() -> std::io::Result<()> {
             let (mut stream, addr) = listener.accept().await?;
             println!("Connection from {}", addr);
             
-            kioto::task::spawn_local(async move {
+            toki::task::spawn_local(async move {
                 // Handle connection
             });
         }
@@ -45,23 +45,23 @@ fn main() -> std::io::Result<()> {
 
 ## Feature Flags
 
-- **`tokio-compat`** (default): Enables `tokio::io::AsyncRead` and `tokio::io::AsyncWrite` trait implementations on kioto types. Disable for zero tokio dependency.
+- **`tokio-compat`** (default): Enables `tokio::io::AsyncRead` and `tokio::io::AsyncWrite` trait implementations on toki types. Disable for zero tokio dependency.
 
 ```toml
 # With tokio compatibility (default)
-kioto = "0.1"
+toki = "0.1"
 
 # Without tokio dependency
-kioto = { version = "0.1", default-features = false }
+toki = { version = "0.1", default-features = false }
 ```
 
 ## Platform Support
 
-**Linux only**. kioto uses epoll directly and has no plans for cross-platform support. If you need Windows or macOS support, use tokio.
+**Linux only**. toki uses epoll directly and has no plans for cross-platform support. If you need Windows or macOS support, use tokio.
 
 ## Performance
 
-kioto is designed for ultra-low-latency trading systems where:
+toki is designed for ultra-low-latency trading systems where:
 
 - Task spawn: ~50ns (single heap allocation)
 - Task wake: ~10ns (no allocation, cached waker)

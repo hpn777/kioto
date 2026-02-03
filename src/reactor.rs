@@ -1,7 +1,7 @@
-//! Epoll-based reactor for kioto
+//! Epoll-based reactor for toki
 //!
-//! This module provides a non-blocking epoll reactor that integrates with kioto's
-//! busy-poll model. It tracks socket readiness without blocking, allowing kioto to:
+//! This module provides a non-blocking epoll reactor that integrates with toki's
+//! busy-poll model. It tracks socket readiness without blocking, allowing toki to:
 //! - Skip polling idle sockets (no data available)
 //! - Immediately process sockets with pending data
 //! - Maintain low-latency for active connections while scaling to many idle ones

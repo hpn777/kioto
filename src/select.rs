@@ -1,7 +1,7 @@
-//! Select macro for Kioto runtime.
+//! Select macro for Toki runtime.
 //!
 //! Provides a `select!` macro similar to `tokio::select!` but designed for
-//! Kioto's single-threaded busy-poll model. Since Kioto continuously polls
+//! Toki's single-threaded busy-poll model. Since Toki continuously polls
 //! all futures anyway, this implementation is simpler than Tokio's.
 //!
 //! # Differences from `tokio::select!`
@@ -13,7 +13,7 @@
 //! # Example
 //!
 //! ```ignore
-//! use kioto::select;
+//! use toki::select;
 //!
 //! async fn example() {
 //!     let fut1 = async { 1 };
@@ -147,15 +147,15 @@ where
     Select3Future { fut1, fut2, fut3 }
 }
 
-/// A biased `select!` macro for Kioto runtime.
+/// A biased `select!` macro for Toki runtime.
 ///
 /// Polls multiple futures in order and returns when the first one completes.
-/// This is designed for Kioto's busy-poll model but works on any runtime.
+/// This is designed for Toki's busy-poll model but works on any runtime.
 ///
 /// # Syntax
 ///
 /// ```ignore
-/// kioto_select! {
+/// toki_select! {
 ///     result = some_future => {
 ///         // handle result
 ///     }
@@ -171,7 +171,7 @@ where
 /// - **Cancellation**: Non-completed futures are dropped when one completes.
 /// - **No `else` branch**: All branches must be futures.
 #[macro_export]
-macro_rules! kioto_select {
+macro_rules! toki_select {
     // Two branches
     (
         $pat1:pat = $fut1:expr => $body1:expr,
@@ -202,7 +202,7 @@ macro_rules! kioto_select {
     }};
 }
 
-pub use kioto_select;
+pub use toki_select;
 
 #[cfg(test)]
 mod tests {

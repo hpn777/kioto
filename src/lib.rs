@@ -1,4 +1,4 @@
-//! Kioto is a minimal single-threaded async runtime for ultra-low-latency Linux systems.
+//! Toki is a minimal single-threaded async runtime for ultra-low-latency Linux systems.
 //!
 //! # Why not Tokio?
 //!

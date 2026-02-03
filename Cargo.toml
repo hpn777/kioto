@@ -1,10 +1,10 @@
 [package]
-name = "kioto"
+name = "toki"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
 description = "A minimal single-threaded async runtime for ultra-low-latency Linux systems"
-repository = "https://github.com/HPN_Soft/kioto"
+repository = "https://github.com/hpn777/toki"
 keywords = ["async", "runtime", "single-threaded", "low-latency", "epoll"]
 categories = ["asynchronous", "network-programming"]
 rust-version = "1.75"
