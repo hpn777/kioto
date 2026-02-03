@@ -1,0 +1,27 @@
+[package]
+name = "kioto"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "A minimal single-threaded async runtime for ultra-low-latency Linux systems"
+repository = "https://github.com/HPN_Soft/kioto"
+keywords = ["async", "runtime", "single-threaded", "low-latency", "epoll"]
+categories = ["asynchronous", "network-programming"]
+rust-version = "1.75"
+
+[features]
+default = ["tokio-compat"]
+tokio-compat = ["dep:tokio", "dep:tokio-stream"]
+
+[dependencies]
+libc = "0.2"
+thiserror = "1.0"
+tokio = { version = "1", features = ["io-util"], optional = true }
+tokio-stream = { version = "0.1", optional = true }
+
+[dev-dependencies]
+criterion = "0.5"
+
+# [[bench]]
+# name = "executor"
+# harness = false
