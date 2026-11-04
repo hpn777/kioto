@@ -1,22 +1,23 @@
 use crate::Stream;
 use std::{
+    cell::Cell,
     future::Future,
     pin::Pin,
     task::{Context, Poll},
 };
 
-/// Time in nanoseconds obtained from system clock once every executor's loop iteration.
-static mut TIME_NS: u64 = 0;
+thread_local! {
+    /// Time in nanoseconds obtained from system clock once every executor's loop iteration.
+    static TIME_NS: Cell<u64> = const { Cell::new(0) };
+}
 
 pub(crate) fn set_time_ns(time_ns: u64) {
-    // SAFETY: Single-threaded access
-    unsafe { TIME_NS = time_ns };
+    TIME_NS.set(time_ns);
 }
 
 #[inline]
 fn time_ns() -> u64 {
-    // SAFETY: Single-threaded access
-    let time_ns = unsafe { TIME_NS };
+    let time_ns = TIME_NS.get();
     debug_assert_ne!(time_ns, 0, "kioto executor not running");
     time_ns
 }

@@ -64,8 +64,10 @@ impl TcpStream {
         std.set_nonblocking(true)?;
 
         // Try to register with the reactor for epoll-based readiness tracking
-        let registration = context::reactor()
-            .and_then(|reactor| reactor.register(std.as_raw_fd(), Interest::ReadWrite).ok());
+        let registration = context::with_reactor(|reactor| {
+            reactor.register(std.as_raw_fd(), Interest::ReadWrite).ok()
+        })
+        .flatten();
 
         Ok(Self { std, registration })
     }

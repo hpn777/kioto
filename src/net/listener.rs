@@ -110,8 +110,9 @@ impl TcpListener {
     /// Creates a new TCP listener from the standard library's TCP listener.
     pub fn from_std(std: std::net::TcpListener, nodelay: bool) -> io::Result<TcpListener> {
         // Try to register with the reactor for epoll-based readiness tracking
-        let registration = context::reactor()
-            .and_then(|reactor| reactor.register(std.as_raw_fd(), Interest::Read).ok());
+        let registration =
+            context::with_reactor(|reactor| reactor.register(std.as_raw_fd(), Interest::Read).ok())
+                .flatten();
 
         Ok(TcpListener {
             std,

@@ -1,7 +1,7 @@
 use crate::{
     context,
     queue::{create_queue, Receiver, Sender},
-    time, Task, Wakeable,
+    time, Reactor, Task, Wakeable,
 };
 use std::{
     future::Future,
@@ -63,9 +63,7 @@ impl Executor {
 
             // Poll the reactor for I/O events (non-blocking)
             // This will wake tasks that have pending I/O
-            if let Some(reactor) = context::reactor() {
-                let _ = reactor.poll();
-            }
+            let _ = context::with_reactor(Reactor::poll);
 
             if let Poll::Ready(v) = future.as_mut().poll(&mut context) {
                 return v;
